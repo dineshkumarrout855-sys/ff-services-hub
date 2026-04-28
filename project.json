@@ -1,0 +1,25 @@
+{
+  "overview": "A Free Fire services marketplace where players can order Likes, Guild Bot, Level Bot, Visit Bot, and Diamond Top-Up — with user accounts, order tracking, and an in-app credits system.",
+  "features": [
+    "Free Fire Likes Bot ordering",
+    "Guild Bot service",
+    "Level Bot service",
+    "Visit Bot service",
+    "Diamond Top-Up with package selection",
+    "In-app credits/coins wallet",
+    "Order tracking dashboard",
+    "Order history and status updates",
+    "User authentication via Internet Identity",
+    "Transaction history"
+  ],
+  "category": "productivity-crud",
+  "tags": [
+    "free-fire",
+    "gaming",
+    "bots",
+    "diamond-top-up",
+    "order-management",
+    "credits"
+  ],
+  "last_updated": "2026-04-28T18:47:02.737Z"
+}

@@ -1,0 +1,87 @@
+type UserId = principal;
+type TransactionReason = 
+ variant {
+   adminTopUp;
+   diamondPurchase: PurchaseId;
+   orderPayment: OrderId;
+ };
+type TransactionKind = 
+ variant {
+   credit;
+   debit;
+ };
+type TransactionId = nat;
+type Transaction = 
+ record {
+   amount: nat;
+   createdAt: Timestamp;
+   kind: TransactionKind;
+   reason: TransactionReason;
+   transactionId: TransactionId;
+   userId: UserId;
+ };
+type Timestamp = int;
+type SubmitOrderRequest = 
+ record {
+   freefireId: text;
+   quantity: nat;
+   serviceType: ServiceType;
+   tier: text;
+ };
+type ServiceType = 
+ variant {
+   diamond;
+   guild;
+   level;
+   likes;
+   visit;
+ };
+type PurchaseId = nat;
+type OrderView = 
+ record {
+   createdAt: Timestamp;
+   freefireId: text;
+   orderId: OrderId;
+   quantity: nat;
+   serviceType: ServiceType;
+   status: OrderStatus;
+   tier: text;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type OrderStatus = 
+ variant {
+   completed;
+   failed;
+   inProgress;
+   pending;
+ };
+type OrderId = nat;
+type DiamondPurchase = 
+ record {
+   createdAt: Timestamp;
+   creditCost: nat;
+   diamonds: nat;
+   freefireId: text;
+   purchaseId: PurchaseId;
+   userId: UserId;
+ };
+type DiamondPackage = 
+ record {
+   creditCost: nat;
+   diamonds: nat;
+ };
+service : {
+  adminAddCredits: (userId: UserId, amount: nat) -> (bool);
+  adminUpdateOrderStatus: (orderId: OrderId, newStatus: OrderStatus) ->
+   (bool);
+  getAllOrders: () -> (vec OrderView) query;
+  getDiamondPackages: () -> (vec DiamondPackage) query;
+  getDiamondPurchaseHistory: () -> (vec DiamondPurchase) query;
+  getMyOrders: () -> (vec OrderView) query;
+  getOrderById: (orderId: OrderId) -> (opt OrderView) query;
+  getTransactionHistory: () -> (vec Transaction) query;
+  getUserBalance: () -> (nat) query;
+  purchaseDiamonds: (diamonds: nat, freefireId: text) -> (DiamondPurchase);
+  submitOrder: (req: SubmitOrderRequest) -> (OrderView);
+}

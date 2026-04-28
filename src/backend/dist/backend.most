@@ -1,0 +1,83 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DiamondPurchase__163734331 =
+  {
+    createdAt : Timestamp__301639476;
+    creditCost : Nat;
+    diamonds : Nat;
+    freefireId : Text;
+    purchaseId : PurchaseId__401731519;
+    userId : UserId__158757552
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Nat;
+type OrderStatus__272730104 = {#completed; #failed; #inProgress; #pending};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__301639476;
+    freefireId : Text;
+    orderId : OrderId__197865225;
+    quantity : Nat;
+    serviceType : ServiceType__66433687;
+    var status : OrderStatus__272730104;
+    tier : Text;
+    var updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type PurchaseId__401731519 = Nat;
+type ServiceType__66433687 = {#diamond; #guild; #level; #likes; #visit};
+type Timestamp__301639476 = Int;
+type TransactionId__138870153 = Nat;
+type TransactionKind__205833562 = {#credit; #debit};
+type TransactionReason__463346124 =
+  {
+    #adminTopUp;
+    #diamondPurchase : PurchaseId__401731519;
+    #orderPayment : OrderId__197865225
+  };
+type Transaction__319896970 =
+  {
+    amount : Nat;
+    createdAt : Timestamp__301639476;
+    kind : TransactionKind__205833562;
+    reason : TransactionReason__463346124;
+    transactionId : TransactionId__138870153;
+    userId : UserId__158757552
+  };
+type UserAccount__508425235 = {var balance : Nat; userId : UserId__158757552};
+type UserId__158757552 = Principal;
+actor {
+  stable accounts :
+    {
+      var root : Node__46230540<UserId__158757552, UserAccount__508425235>;
+      var size : Nat__490723111
+    };
+  stable nextOrderId : {var value : Nat};
+  stable nextPurchaseId : {var value : Nat};
+  stable nextTxId : {var value : Nat};
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__141779993]];
+      var elementIndex : Nat__490723111
+    };
+  stable purchases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DiamondPurchase__163734331]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__319896970]];
+      var elementIndex : Nat__490723111
+    }
+};
